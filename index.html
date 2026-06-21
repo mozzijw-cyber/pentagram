@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>세경고의 전설</title>
+    <link rel="stylesheet" href="styles/game.css" />
+  </head>
+  <body>
+    <div id="mainMenu" class="main-menu" aria-label="시작 화면">
+      <img class="menu-bg" src="assets/images/hallway.png" alt="" />
+      <div class="menu-shade"></div>
+      <section class="menu-content">
+        <p class="eyebrow">SEKYEONG HIGH SCHOOL</p>
+        <h2>세경고의 전설</h2>
+        <p class="menu-tagline">밤 11시, 잃어버린 USB를 찾으러 다시 학교로 들어간다.</p>
+        <div class="menu-actions">
+          <button id="startGameButton" class="primary-button" type="button">시작하기</button>
+        </div>
+        <div class="menu-settings" aria-label="게임 설정">
+          <label class="switch">
+            <input id="menuJumpscareToggle" type="checkbox" />
+            <span>점프스케어</span>
+          </label>
+          <label class="switch">
+            <input id="menuBgmToggle" type="checkbox" />
+            <span>BGM</span>
+          </label>
+          <label class="switch">
+            <input id="menuSfxToggle" type="checkbox" />
+            <span>효과음</span>
+          </label>
+          <label class="switch">
+            <input id="menuTypingToggle" type="checkbox" />
+            <span>타이핑</span>
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <div id="jumpscareOverlay" class="jumpscare-overlay" aria-hidden="true">
+      <div class="jumpscare-face">
+        <span class="jumpscare-eye left"></span>
+        <span class="jumpscare-eye right"></span>
+        <span class="jumpscare-mouth"></span>
+      </div>
+    </div>
+
+    <div id="itemDetailOverlay" class="item-detail-overlay" aria-hidden="true">
+      <section class="item-detail" role="dialog" aria-modal="true" aria-labelledby="itemDetailTitle">
+        <div class="item-detail-head">
+          <div>
+            <p class="eyebrow">ITEM DATA</p>
+            <h2 id="itemDetailTitle"></h2>
+          </div>
+          <button id="itemDetailClose" class="ghost-button" type="button">닫기</button>
+        </div>
+        <p id="itemDetailText" class="item-detail-text"></p>
+      </section>
+    </div>
+
+    <div id="app" class="game-shell">
+      <header class="top-bar" aria-label="게임 상태">
+        <div>
+          <p class="eyebrow">SEKYEONG HIGH SCHOOL</p>
+          <h1>세경고의 전설</h1>
+        </div>
+        <div class="top-actions">
+          <label class="mini-switch">
+            <input id="gameJumpscareToggle" type="checkbox" />
+            <span>점프스케어</span>
+          </label>
+          <label class="mini-switch">
+            <input id="gameBgmToggle" type="checkbox" />
+            <span>BGM</span>
+          </label>
+          <label class="mini-switch">
+            <input id="gameSfxToggle" type="checkbox" />
+            <span>효과음</span>
+          </label>
+          <label class="mini-switch">
+            <input id="gameTypingToggle" type="checkbox" />
+            <span>타이핑</span>
+          </label>
+          <button id="backButton" class="ghost-button" type="button">뒤로</button>
+          <button id="restartButton" class="ghost-button danger" type="button">처음부터</button>
+        </div>
+      </header>
+
+      <main class="play-area">
+        <section id="stage" class="stage" aria-label="현재 장면">
+          <img id="sceneImage" class="scene-image" src="" alt="" />
+          <div class="stage-noise"></div>
+          <div class="stage-vignette"></div>
+          <div id="stageFlash" class="stage-flash" aria-hidden="true"></div>
+          <div id="stagePulse" class="stage-pulse" aria-hidden="true"></div>
+          <div class="stage-hud">
+            <div>
+              <p id="sceneLocation" class="scene-location"></p>
+              <h2 id="sceneTitle" class="scene-title"></h2>
+            </div>
+            <p id="sceneTime" class="scene-time"></p>
+          </div>
+          <div id="objective" class="objective"></div>
+        </section>
+
+        <section id="itemDock" class="item-dock" aria-label="아이템 칸" hidden>
+          <p class="item-dock-title">아이템</p>
+          <div id="itemSlots" class="item-slots"></div>
+        </section>
+
+        <section class="story-tray" aria-label="텍스트와 선택지">
+          <div class="text-panel">
+            <p id="sceneText" class="scene-text"></p>
+            <form id="puzzleForm" class="puzzle-form" hidden>
+              <label id="puzzleLabel" for="puzzleInput"></label>
+              <div class="puzzle-row">
+                <input id="puzzleInput" inputmode="numeric" autocomplete="off" />
+                <button type="submit">입력</button>
+              </div>
+              <p id="puzzleFeedback" class="puzzle-feedback" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="choice-panel">
+            <div id="inventory" class="inventory" aria-label="보유 단서"></div>
+            <div id="choices" class="choices"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="scripts/story.js"></script>
+    <script src="scripts/game.js"></script>
+  </body>
+</html>
